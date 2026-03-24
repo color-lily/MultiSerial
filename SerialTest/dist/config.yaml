@@ -1,0 +1,32 @@
+# RTU 测试软件默认配置文件
+serial:
+  ports: 
+    - "COM5"
+    - "COM7"
+    - "COM9"
+    - "COM11"
+    - "COM13"
+    - "COM15"
+    - "COM17"
+    - "COM19"
+  baudrate: 9600
+  bytesize: 8
+  parity: "N"
+  stopbits: 1
+  timeout: 1.0  # 串口响应超时时间(秒)
+
+modbus:
+  slave_id: 1
+  
+telemetry:
+  start_address: 0
+  counts: [2, 20, 50, 120]  # 遥测读取寄存器数量场景
+
+telecontrol:
+  start_address: 100
+  counts: [2, 20, 50, 120]  # 遥调写入寄存器数量场景
+
+test_params:
+  repeat_times: 200     # 每种场景重复测试次数
+  interval_min_ms: 100  # 报文发送间隔最小值(毫秒)
+  interval_max_ms: 500  # 报文发送间隔最大值(毫秒)
